@@ -36,11 +36,11 @@ nav{display:flex;flex-wrap:wrap;gap:2px 22px;font-weight:600;margin-bottom:clamp
 .top p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;margin-top:18px;max-width:34ch}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.go a{font-weight:700;text-decoration:none;padding:11px 18px;border:2px solid var(--mark);min-height:44px}
 .go a:first-child{background:var(--mark);color:var(--flag)}.go a:hover{text-decoration:underline}
-#track{display:block;width:100%;max-height:640px}#track text{font:700 25px Archivo,Arial,sans-serif;fill:var(--ink)}
+#track{display:block;width:100%;max-height:clamp(300px,calc(100vh - 345px),640px);max-height:clamp(300px,calc(100svh - 345px),640px)}#track text{font:700 31px Archivo,Arial,sans-serif;fill:var(--ink)}
 .scrub{margin-top:8px}.scrub label{display:block;font-weight:600}.scrub input{width:100%;height:44px;accent-color:var(--red);margin:0}
 .now{display:flex;gap:26px;font-variant-numeric:tabular-nums}.now b{font-size:30px;font-stretch:112%;line-height:1.1;display:block}
-.hero small{display:block;margin-top:10px;font-size:14px;max-width:60ch}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}#track{max-height:440px}}
+.hero .key{font-size:16px;line-height:1.4;margin:0 0 10px;max-width:52ch}.key i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);margin-right:5px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}#track{max-height:330px}.band{padding-block:30px}.hero{padding-block:12px 26px}}
 </style>
 <header class="band hero"><div class="in">
 <nav aria-label="Page"><a href="#projects">Projects</a><a href="#now">In progress</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
@@ -52,17 +52,18 @@ nav{display:flex;flex-wrap:wrap;gap:2px 22px;font-weight:600;margin-bottom:clamp
 <div class="go"><a href="Shourya_Patel_Resume.pdf">Resume (PDF)</a><a href="https://www.linkedin.com/in/shourya-patel05/">LinkedIn</a><a href="https://github.com/Xerette">GitHub</a></div>
 </div>
 <div>
+<p class="key"><b>Silverstone in my lap time simulator.</b> A thicker line is a faster car. <span style="white-space:nowrap"><i></i>Red corners</span> are where the model is at least 26 km/h slower than Verstappen's 2025 pole lap.</p>
 <svg id="track" viewBox="-60 0 815 1000" role="img" aria-label="Silverstone drawn from my lap time simulator. The line is thicker where the car is faster. Red dots mark six corners where the simulator is 26 to 67 kilometres per hour too slow."></svg>
 <div class="scrub"><div class="now"><span><b id="v">282</b>km/h</span><span><b id="t">0:00.0</b>into the lap</span></div>
 <label for="s">Drag to go around the lap</label><input id="s" type="range" min="0" max="289" value="0"></div>
-<small>Silverstone in my lap time simulator. A thicker line is a faster car. Red marks the corners where the model is at least 26 km/h slower than Max Verstappen's 2025 pole lap.</small>
 </div>
 </div>
 </div></header>
 
 <style>
 .lead{margin-top:14px;color:var(--soft);font-size:18px}
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(24px,4vw,60px);padding-block:clamp(30px,4vw,56px);border-top:3px solid var(--ink);margin-top:clamp(28px,4vw,52px)}
+.glance{list-style:none;margin:26px 0 0;padding:0;max-width:900px}.glance li{border-top:1px solid var(--line)}.glance a{display:grid;grid-template-columns:200px minmax(0,1fr);gap:2px 24px;padding:12px 0;text-decoration:none}.glance b{font-weight:800}.glance a:hover b{text-decoration:underline}
+.proj{scroll-margin-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(24px,4vw,60px);padding-block:clamp(30px,4vw,56px);border-top:3px solid var(--ink);margin-top:clamp(28px,4vw,52px)}
 .proj p{margin-top:14px}.meta{color:var(--soft);margin-top:8px!important}
 .who{margin:18px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;background:var(--pale);padding:14px 16px}.who dt{font-weight:800}.who dd{margin:0}
 .proj .open{display:inline-block;margin-top:16px;font-weight:700;padding:8px 0}
@@ -71,46 +72,53 @@ figure{margin:0}figcaption{font-size:14.5px;color:var(--soft);margin-top:10px}fi
 .b{display:grid;grid-template-columns:112px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:15px;padding:4px 0}.b.w{grid-template-columns:150px minmax(0,1fr) 46px}
 .b i{display:block;height:16px;background:var(--ink)}.b.bad i{background:var(--red)}.b b{text-align:right;font-variant-numeric:tabular-nums}
 .nums{display:flex;flex-wrap:wrap;gap:16px 30px;margin-top:20px}.nums div{flex:1 1 130px;font-size:14.5px;line-height:1.35;color:var(--soft)}.nums b{display:block;font-size:30px;font-stretch:112%;line-height:1.15;color:var(--ink)}
+.scale{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:8px;font-variant-numeric:tabular-nums}.scale i{flex:1;height:10px;background:linear-gradient(90deg,#3100fe 0% 5%,#3645f8 5% 10%,#4782fa 10% 15%,#5ab0ff 15% 20%,#64d4ff 20% 25%,#6aeeff 25% 30%,#72fbff 30% 35%,#73fde3 35% 40%,#70fb86 40% 45%,#6aff02 45% 50%,#67ff00 50% 55%,#92ff07 55% 60%,#e6fd01 60% 65%,#fcf800 65% 70%,#f2ed00 70% 75%,#f4d701 75% 80%,#f8b300 80% 85%,#e6860e 85% 90%,#ec4d16 90% 95%,#ec0320 95% 100%)}
 .rng{position:relative;height:120px;margin:4px 0 30px;border-bottom:2px solid var(--ink)}.rng span{position:absolute;height:26px;background:var(--ink)}.rng span.bad{background:var(--red)}.rng em{position:absolute;font-style:normal;font-size:15px;white-space:nowrap;font-weight:600}.rng u{position:absolute;top:0;bottom:0;border-left:2px dashed var(--soft)}
-@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.proj,.glance a{grid-template-columns:minmax(0,1fr)}.glance a{padding:9px 0}.proj{padding-block:26px 0;margin-top:26px}.b{padding:1px 0}.b i{height:13px}.nums{gap:12px 24px;margin-top:16px}.nums b{font-size:26px}.big{display:none}}
 </style>
 <main>
 <section class="band" id="projects"><div class="in">
 <h2>Projects, checked against something real</h2>
 <p class="lead">I use AI heavily and say where. Each project lists what I did and what AI did, and what the result was checked against.</p>
+<ul class="glance">
+<li><a href="#cfd"><b>Rocket CFD</b><span>Found a reversed inlet behind drag that was about three times too high. Fixing it cut drag by 29%.</span></a></li>
+<li><a href="#lap"><b>Lap time simulator</b><span>Matches the pole time, but most medium and fast corners are 26 to 67 km/h too slow.</span></a></li>
+<li><a href="#fins"><b>Rocket fins</b><span>My 4 mm fins could flutter at top speed. 5.5 mm clears the target for 46 g.</span></a></li>
+<li><a href="#logger"><b>Data logger</b><span>Reads within 2% of gravity in three positions, on battery power.</span></a></li>
+</ul>
 
-<article class="proj">
+<article class="proj" id="cfd">
+<div><h3>A rocket drag result about three times too high, taken apart one cause at a time</h3>
+<p class="meta">SimScale and SolidWorks, since August 2026</p>
+<p>My first run had the rocket flying backwards. I changed only the inlet's sign and ran it again, and the drag coefficient fell 29%.</p>
+<p>I predicted a larger flow domain would lower it further. It went up, because the cramped one had been hiding drag at the base. Friction drag now agrees with OpenRocket within 9%, so the error left is in pressure drag.</p>
+<dl class="who"><dt>Me</dt><dd>CAD, meshing and all three runs</dd><dt>AI</dt><dd>Guidance on design and setup</dd></dl>
+<a class="open" href="https://xerette.github.io/rocket-airframe-cfd/">Read the report</a></div>
+<figure><h4>Drag coefficient on body frontal area</h4><div id="drag"></div><img style="margin-top:22px" src="img/rocket-wake.jpg" width="870" height="356" loading="lazy" alt="Side slice of the air speed around the rocket in run 3. The nose points left, and a patch of slow air trails from the flat base."><div class="scale" aria-hidden="true"><span>0</span><i></i><span>32 m/s</span></div><figcaption>Air speed on a slice through run 3, the best estimate. The nose points left. The blue patch is slow air behind the flat base, a low-pressure wake that adds drag.</figcaption></figure>
+</article>
+
+<article class="proj" id="lap">
 <div><h3>A lap time simulator that matches pole and still gets the fast corners wrong</h3>
 <p class="meta">MATLAB, November 2026</p>
-<p>An estimated 2025 Formula 1 car laps Silverstone in 1:24.83, against the 1:24.89 pole its tyre grip was calibrated to. Matching the lap time proves little, so the speed trace was compared with Verstappen's real telemetry. It correlates at r = 0.96, but most medium and fast corners come out far too slow.</p>
-<p>Re-fitting grip, downforce and drag barely reduced the error. That points to the racing-line data, not the car.</p>
+<p>An estimated 2025 Formula 1 car laps Silverstone in 1:24.83, but its tyre grip was calibrated to the 1:24.89 pole, so that proves little. Against Verstappen's real speed trace it correlates at r = 0.96, with most medium and fast corners far too slow.</p>
+<p>Re-fitting grip, downforce and drag barely helped, which points to the racing-line data, not the car.</p>
 <div class="nums"><div><b>+0.58 s</b>per lap for 0.1 m² more drag area</div><div><b>1.56</b>downforce-to-drag ratio a new part must beat to gain time</div><div><b>1.82 s</b>per lap from spending the same 8.5 MJ of battery energy well, on a 2026-style power unit</div></div>
 <dl class="who"><dt>Me</dt><dd>Chose the project and directed the build</dd><dt>AI</dt><dd>Claude wrote the code</dd></dl>
 <a class="open" href="https://github.com/Xerette/lap-time-sim">Code and full write-up on GitHub</a></div>
 <figure><h4>How far the simulator's slowest speed is from the real one, by corner (km/h)</h4><div id="corners"></div><figcaption>Red corners are at least 26 km/h too slow. Real speeds are from the OpenF1 API.</figcaption></figure>
 </article>
 
-<article class="proj">
-<div><h3>A rocket drag result about three times too high, taken apart one cause at a time</h3>
-<p class="meta">SimScale and SolidWorks, since August 2026</p>
-<p>My first run had the inlet reversed, so the rocket was flying backwards. Changing only that sign cut the drag coefficient by 29%.</p>
-<p>I then predicted that a larger flow domain would bring it down further. It went up, because the cramped domain had been hiding drag at the base. Friction drag now agrees with OpenRocket within 9%, so the error left is in pressure drag.</p>
-<dl class="who"><dt>Me</dt><dd>CAD, meshing and all three runs</dd><dt>AI</dt><dd>Guidance on design and setup</dd></dl>
-<a class="open" href="https://xerette.github.io/rocket-airframe-cfd/">Read the report</a></div>
-<figure><h4>Drag coefficient on body frontal area</h4><div id="drag"></div><img class="shot" style="margin-top:18px" src="img/rocket-flow.jpg" width="900" height="720" loading="lazy" alt="Simulated air paths flowing past the rocket's fins and body"><figcaption>Air paths from the first, reversed run.</figcaption></figure>
-</article>
-
-<article class="proj">
+<article class="proj" id="fins">
 <div><h3>Rocket fins that were strong enough but not stiff enough</h3>
 <p class="meta">Python and finite element analysis, November 2026</p>
 <p>Before printing the fins for my own rocket, I wanted to know whether 4 mm of PETG would survive the flight. Strength was fine, with a safety factor of 2.8. Flutter wasn't: in the worst case the fins start to flutter below the rocket's top speed.</p>
 <p>Going to 5.5 mm clears the target, and costs 46 g and 24 m of altitude.</p>
 <dl class="who"><dt>Me</dt><dd>Designed the fins</dd><dt>AI</dt><dd>Claude built the flutter and stress analysis</dd></dl>
 <a class="open" href="https://github.com/Xerette/rocket-fin-design">Code and full write-up on GitHub</a></div>
-<figure><h4>Flutter margin (flutter speed divided by top speed)</h4><div class="rng" id="flutter"></div><img class="shot" src="img/fin-stress.png" width="850" height="688" loading="lazy" alt="Stress map of the 4 mm fin with the highest stress near the trailing edge of the root"><figcaption>Stress in the 4 mm fin with 50 N on its tip. The bars above cover the likely stiffness range of printed PETG.</figcaption></figure>
+<figure><h4>Flutter margin (flutter speed divided by top speed)</h4><div class="rng" id="flutter"></div><img class="shot big" src="img/fin-stress.png" width="850" height="688" loading="lazy" alt="Stress map of the 4 mm fin with the highest stress near the trailing edge of the root"><figcaption><span class="big">Stress in the 4 mm fin with 50 N on its tip. </span>The bars cover the likely stiffness range of printed PETG.</figcaption></figure>
 </article>
 
-<article class="proj">
+<article class="proj" id="logger">
 <div><h3>A battery-powered data logger I wired and soldered</h3>
 <p class="meta">Raspberry Pi Pico W, since June 2026</p>
 <p>It records a 6-axis motion sensor and an environmental sensor to a microSD card, with no laptop attached. In a three-position tilt test the motion sensor read within 2% of gravity.</p>
@@ -130,11 +138,11 @@ figure{margin:0}figcaption{font-size:14.5px;color:var(--soft);margin-top:10px}fi
 <section class="band now-b" id="now"><div class="in">
 <h2>In progress</h2>
 <div class="three">
-<div><h3>Front wing in ground effect</h3><p>An OpenFOAM study of how a 1998 Tyrrell front wing section's downforce changes with ride height, to be compared with published wind tunnel data.</p><p class="st">Geometry done. No results yet.</p></div>
+<div><h3>Front wing in ground effect</h3><p>An OpenFOAM study of how a 1998 Tyrrell front wing section's downforce changes with ride height, to be compared with published wind tunnel data.</p><p class="st">Geometry done and OpenFOAM running. No results yet.</p></div>
 <div><h3>AI agents that check CFD</h3><p>One agent sets up runs and another tries to catch bad ones. I'll plant mistakes on purpose and count how many get through.</p><p class="st">Planned for January.</p></div>
-<div><h3>My Level 1 rocket</h3><p>A 54 mm rocket for my high-power certification, simulated at about 2,200 ft, with my own data logger on board.</p><p class="st">Designed. Build starts in January.</p></div>
+<div><h3>My Level 1 rocket</h3><p>A 54 mm rocket for my high-power certification, simulated at about 2,200 ft, with my own data logger on board.</p><p class="st">Designed. Build starts in February, aiming for a March launch.</p></div>
 </div>
-<p style="margin-top:26px">Status on December 29, 2026.</p>
+<p style="margin-top:26px">Status on December 30, 2026.</p>
 </div></section>
 
 <section class="band" id="experience"><div class="in">
@@ -164,7 +172,7 @@ const w=v=>4+20*(v-89)/245;
 let g='<g stroke="var(--mark)" stroke-linecap="round" fill="none">';
 T.forEach((p,i)=>{const q=T[(i+1)%n];g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke-width="${w(p[2]).toFixed(1)}"/>`});
 g+="</g>";
-const lab={Abbey:[-22,-16,"end"],Brooklands:[-14,88,"start"],Chapel:[26,10,"start"],Stowe:[-24,30,"end"]};
+const lab={Abbey:[-22,-16,"end"],Brooklands:[-50,114,"start"],Chapel:[26,10,"start"],Stowe:[-24,30,"end"]};
 for(const [name,m,d] of C)if(d<=-26){const p=T[Math.round(m/S*n)%n];g+=`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="var(--red)" stroke="var(--flag)" stroke-width="4"/>`;const l=lab[name];if(l)g+=`<text x="${p[0]+l[0]}" y="${p[1]+l[1]}" text-anchor="${l[2]}">${name}</text>`}
 g+='<circle id="car" r="17" fill="var(--flag)" stroke="var(--mark)" stroke-width="8"/>';
 $("track").innerHTML=g;
